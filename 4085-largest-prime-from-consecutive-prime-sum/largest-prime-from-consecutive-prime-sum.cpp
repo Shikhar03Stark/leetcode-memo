@@ -13,6 +13,7 @@ public:
                 s[j] = false;
             }
         }
+        int candidate = 0;
         for(ll i = 2; i<=n; i++) {
             if (s[i]) {
                 primes.push_back(i);
@@ -22,13 +23,17 @@ public:
                 else {
                     pre.push_back(pre.back() + primes.back());
                 }
+                if (pre.back() <= n && s[pre.back()]) {
+                    candidate = pre.back();
+                }
             }
         }
-        int ub = upper_bound(pre.begin(), pre.end(), n) - pre.begin();
-        ub--;
-        while(ub >= 0 && !s[pre[ub]]) {
-            ub--;
-        }
-        return s[pre[ub]] ? pre[ub] : 0;
+        // int ub = upper_bound(pre.begin(), pre.end(), n) - pre.begin();
+        // ub--;
+        // while(ub >= 0 && !s[pre[ub]]) {
+        //     ub--;
+        // }
+        // return s[pre[ub]] ? pre[ub] : 0;
+        return candidate;
     }
 };
