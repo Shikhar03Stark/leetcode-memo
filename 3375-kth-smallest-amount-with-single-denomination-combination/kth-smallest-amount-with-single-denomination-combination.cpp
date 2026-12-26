@@ -1,6 +1,7 @@
 class Solution {
 public:
     using ll = long long;
+    // Using I-E principle
     bool countLesser(const vector<int>& coins, ll sum, ll k) {
         size_t n = coins.size();
         ll cnt = 0;
